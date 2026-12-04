@@ -1,0 +1,63 @@
+/* /medical page. Colours, type and radii follow src/index.css. */
+.medical { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+/* the shared contact block lines up with this page's wider column */
+.medical ~ .contact .contact-inner { max-width: 1280px; }
+
+.medical-intro { padding: 48px 0 8px; }
+.medical h1 { margin: 0 0 10px; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; }
+.medical-intro p { margin: 0; max-width: 640px; color: var(--text); font-size: 17px; line-height: 1.6; }
+
+.medical-project { padding-top: 48px; }
+.medical-project + .medical-project { margin-top: 48px; border-top: 1px solid var(--border); }
+.medical h2 { margin: 0 0 6px; font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; }
+.medical-meta { margin: 0 0 18px; color: var(--text); font-size: 14px; }
+.medical h3 { margin: 48px 0 14px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+
+.medical-software { margin: 0 0 18px; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.medical .medical-software h3 { margin: 0 0 6px; color: var(--text); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.medical-software ul { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; padding: 0; list-style: none; }
+.medical-software li { color: var(--heading); font-size: 15px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+.medical-software li:not(:last-child)::after { content: '·'; margin-left: 10px; color: var(--text); }
+
+.medical-video + h3 { margin-top: 40px; }
+.medical-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #0b1523;
+}
+
+.medical-about { max-width: 760px; }
+.medical-about p { margin: 0 0 14px; color: var(--text); font-size: 15px; line-height: 1.7; }
+.medical-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--text); }
+.medical-legend li { display: flex; align-items: center; gap: 8px; }
+.medical-legend span { width: 12px; height: 12px; border-radius: 50%; }
+
+.medical-stills { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 769px) { .medical-stills { grid-template-columns: 1fr 1fr; } }
+.medical-stills figure { margin: 0; }
+.medical-stills button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b1523;
+  cursor: zoom-in;
+}
+.medical-stills img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.medical-stills figcaption { margin-top: 8px; color: var(--text); font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 768px) {
+  .medical { padding: 0 10px; }
+  .medical ~ .contact .contact-inner { padding: 0 10px; }
+  .medical-intro { padding-top: 28px; }
+  .medical h1 { font-size: 34px; }
+  .medical h2 { font-size: 25px; }
+  .medical-project { padding-top: 32px; }
+  .medical h3 { margin-top: 34px; }
+  .medical-stills { gap: 14px; }
+}
