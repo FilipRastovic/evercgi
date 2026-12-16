@@ -30,7 +30,7 @@ function Project({ project }) {
           <button onClick={play} aria-label="Play film"><span className="play" /></button>
         )}
       </div>
-      <div className="film-info">
+      {project.description && <div className="film-info">
         <div>
           <h2 className="eyebrow">The science</h2>
           <p>{project.description}</p>
@@ -48,9 +48,9 @@ function Project({ project }) {
             </ul>
           </div>
         )}
-      </div>
-      <h2 className="stills-title">Film Stills</h2>
-      <div className="stills">
+      </div>}
+      {media.length > 0 && <h2 className="stills-title">Film Stills</h2>}
+      {media.length > 0 && <div className="stills">
         {project.stills.map((still, i) => (
           <figure key={still.name}>
             <button className="art" onClick={() => setOpen(i)} aria-label={'Enlarge ' + still.alt}>
@@ -61,7 +61,7 @@ function Project({ project }) {
             <figcaption><span>{number(i + 1)}</span> {still.caption}</figcaption>
           </figure>
         ))}
-      </div>
+      </div>}
       <a className="return" href="/#work"><Arrow direction="left" /> All work</a>
       {open !== null &&
         <Viewer title={project.title} media={media} initial={open} close={() => setOpen(null)} />}
@@ -70,11 +70,13 @@ function Project({ project }) {
 }
 
 export default function MedicalPage() {
+  const film = new URLSearchParams(window.location.search).get('film') || 'antibody-neutralization'
+  const project = MEDICAL_PROJECTS.find(item => item.id === film) || MEDICAL_PROJECTS[0]
   return (
     <div id="top">
       <Header />
       <main className="medical">
-        {MEDICAL_PROJECTS.map(project => <Project key={project.id} project={project} />)}
+        <Project project={project} />
       </main>
       <Contact />
     </div>

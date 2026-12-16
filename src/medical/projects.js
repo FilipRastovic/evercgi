@@ -4,7 +4,20 @@ const antibody = '/projects/antibody-neutralization'
 
 export const MEDICAL_PROJECTS = [
   {
+    id: 'bacteriophage-lysis',
+    href: '/medical/?film=bacteriophage-lysis',
+    title: 'Bacteriophage Lysis',
+    meta: '11-second animation · 1920 × 1080, 24 fps',
+    video: {
+      src: '/projects/bacteriophage-lysis/bacteriophage-lysis.mp4',
+      poster: '/projects/bacteriophage-lysis/poster.webp',
+      label: 'A bacterial cell ruptures and releases bacteriophages',
+    },
+    stills: [],
+  },
+  {
     id: 'antibody-neutralization',
+    href: '/medical/',
     title: 'Antibody Neutralization',
     meta: 'Influenza A and IgG · 10-second animation · 1920 × 1080, 24 fps',
     software: ['3ds Max', 'FStormRender', 'tyFlow', 'DaVinci Resolve / Fusion'], // optional; omit to hide the section

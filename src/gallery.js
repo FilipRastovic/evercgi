@@ -24,7 +24,7 @@ function loop(file, alt) {
   }
 }
 
-const medical = MEDICAL_PROJECTS[0]
+
 
 // A project has one place in the index. The Motion filter draws from its films.
 export const projects = [
@@ -55,10 +55,10 @@ export const projects = [
       loop('a3-androgyn-bird-v01', 'An overhead view of the round tabletop and chairs'),
     ],
   },
-  {
-    id: medical.id, title: medical.title, category: 'medical', href: '/medical/',
+  ...MEDICAL_PROJECTS.map(medical => ({
+    id: medical.id, title: medical.title, category: 'medical', href: medical.href,
     media: [{ video: medical.video.src, thumb: medical.video.poster, alt: medical.video.label }],
-  },
+  })),
   {
     id: 't1', title: 'T1', category: 'motion',
     media: [
