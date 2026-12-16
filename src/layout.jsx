@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react'
-
 export function Arrow({ direction = 'right' }) {
   return (
     <svg aria-hidden="true" className={'arrow ' + direction} width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -20,20 +18,8 @@ export function Brand({ home = false }) {
 }
 
 export function Header({ home = false }) {
-  const [overlay, setOverlay] = useState(home)
-
-  useEffect(() => {
-    if (!home) return
-    const hero = document.querySelector('.hero')
-    const observer = new IntersectionObserver(([entry]) => {
-      setOverlay(entry.intersectionRatio >= 0.84)
-    }, { threshold: 0.84 })
-    observer.observe(hero)
-    return () => observer.disconnect()
-  }, [home])
-
   return (
-    <header className={overlay ? 'header overlay' : 'header'}>
+    <header className="header">
       <Brand home={home} />
       <nav aria-label="Main navigation">
         <a href={home ? '#work' : '/#work'}>Work</a>

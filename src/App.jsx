@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { categories, features, projects, workFor } from './gallery.js'
+import { categories, projects, workFor } from './gallery.js'
 import { Header, Arrow, About, Contact } from './layout.jsx'
-import Viewer, { useSwipe } from './Viewer.jsx'
+import Viewer from './Viewer.jsx'
 
 function ProjectLink({ project, open, children, motion = false, ...props }) {
   if (project.href) return <a href={project.href} {...props}>{children}</a>
@@ -15,103 +15,16 @@ function ProjectLink({ project, open, children, motion = false, ...props }) {
 }
 
 function Artwork({ item, priority, position }) {
-  const sizes = priority
-    ? '(max-aspect-ratio: 3/2) 150svh, 100vw'
-    : '(max-width: 700px) 100vw, 55vw'
+  const sizes = '(max-width: 700px) 100vw, 55vw'
   return (
     <img alt={item.alt} style={{ objectPosition: position }}
-      src={item.width === 1000 && !priority ? item.thumb : item.src || item.thumb}
+      src={item.width === 1000 ? item.thumb : item.src || item.thumb}
       srcSet={item.width > 1000 ? item.thumb + ' 1000w, ' + item.src + ' ' + item.width + 'w' : undefined}
       sizes={sizes} fetchpriority={priority ? 'high' : undefined} loading={priority ? 'eager' : 'lazy'} decoding="async" />
   )
 }
 
-function Feature({ open, viewing }) {
-  const [index, setIndex] = useState(0)
-  const project = features[index]
-  const item = project.media[0]
-  const motion = project.category === 'motion'
-  const player = useRef(null)
-  const [playing, setPlaying] = useState(false)
-  const move = step => setIndex(i => (i + step + features.length) % features.length)
-  const swipe = useSwipe(move)
-
-  useEffect(() => {
-    const video = player.current
-    if (!video || viewing || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) video.play().catch(() => {})
-      else video.pause()
-    })
-    observer.observe(video)
-    return () => {
-      observer.disconnect()
-      video.pause()
-    }
-  }, [item, viewing])
-
-  useEffect(() => {
-    function onKey(event) {
-      if (document.querySelector('dialog[open]') || window.scrollY > window.innerHeight / 2) return
-      if (event.key === 'ArrowLeft') move(-1)
-      if (event.key === 'ArrowRight') move(1)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
-
-  return (
-    <section className="hero" aria-label="Featured projects" aria-roledescription="carousel" {...swipe}>
-      <h1 className="sr-only">Lightvity — CGI portfolio by Marko Bokan</h1>
-      <div className="hero-art" key={project.id}>
-        {motion ? (
-          <video ref={player} src={item.video} poster={item.thumb} aria-label={item.alt}
-            muted playsInline loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-        ) : project.id === 'androgyne' ? (
-          <picture>
-            <source media="(max-aspect-ratio: 4/5)"
-              srcSet={project.media[1].thumb + ' 1000w, ' + project.media[1].src + ' 1500w'}
-              sizes="100svh" />
-            <Artwork item={item} priority />
-          </picture>
-        ) : <Artwork item={item} position={project.position} priority />}
-      </div>
-      <div className="hero-copy" aria-live="polite" aria-atomic="true">
-        <div key={project.id}>
-          <p className="eyebrow">{categories[project.category]}</p>
-          <h2>{project.title}</h2>
-        </div>
-        <div className="hero-actions">
-          <ProjectLink className="project-link" project={project} open={open} aria-label={'View project — ' + project.title}>
-            View project <Arrow direction="diagonal" />
-          </ProjectLink>
-          {motion && (
-            <button aria-label={playing ? 'Pause preview' : 'Play preview'}
-              onClick={() => playing ? player.current.pause() : player.current.play().catch(() => {})}>
-              <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
-                <path d={playing ? 'M4 2h4v16H4zM12 2h4v16h-4z' : 'M4 2v16l14-8z'} />
-              </svg>
-            </button>
-          )}
-        </div>
-      </div>
-      <div className="reel">
-        <button aria-label="Previous featured project" onClick={() => move(-1)}><Arrow direction="left" /></button>
-        <div className="frames">
-          {features.map((entry, i) => (
-            <button key={entry.id} aria-label={'Feature ' + entry.title} aria-pressed={index === i}
-              onClick={() => setIndex(i)}>
-              <img src={entry.media[0].thumb} style={{ objectPosition: entry.position }} alt="" />
-            </button>
-          ))}
-        </div>
-        <button aria-label="Next featured project" onClick={() => move(1)}><Arrow /></button>
-      </div>
-    </section>
-  )
-}
-
-function Cover({ project, open, filter }) {
+function Cover({ project, open, filter, priority }) {
   const item = project.media[0]
   const canPreview = item.video && !project.href
   const video = useRef(null)
@@ -125,7 +38,7 @@ function Cover({ project, open, filter }) {
     <ProjectLink project={project} open={open} className="cover" motion={filter === 'motion'}
       onMouseEnter={preview} onMouseLeave={() => video.current?.pause()}>
       <div className="art">
-        <Artwork item={item} position={project.position} />
+        <Artwork priority={priority} item={item} position={project.position} />
         {canPreview && <video ref={video} preload="none" src={item.video} muted playsInline loop aria-hidden="true" />}
         {item.video && <span className="play" />}
       </div>
@@ -153,8 +66,8 @@ function Work({ filter, setFilter, open }) {
         ))}
       </div>
       <div className="collection" key={filter}>
-        {items.map(project => (
-          <Cover key={project.id} project={project} open={open} filter={filter} />
+        {items.map((project, index) => (
+          <Cover priority={index === 0} key={project.id} project={project} open={open} filter={filter} />
         ))}
       </div>
       <a href="#work" className="return">Back to work <Arrow direction="up" /></a>
@@ -200,7 +113,7 @@ export default function App() {
     <div id="top">
       <Header home />
       <main>
-        <Feature open={open} viewing={Boolean(selected)} />
+        <h1 className="sr-only">Lightvity — CGI portfolio by Marko Bokan</h1>
         <Work filter={filter} setFilter={setFilter} open={open} />
         <About />
       </main>

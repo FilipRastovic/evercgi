@@ -132,9 +132,6 @@ export const projects = [
   },
 ]
 
-export const features = ['androgyne', 'royal-hotel', 'grand-230', 'antibody-neutralization', 'sofas']
-  .map(id => projects.find(project => project.id === id))
-
 export function workFor(filter) {
   if (filter === 'motion') {
     return projects.map(project => ({

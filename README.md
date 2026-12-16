@@ -16,9 +16,9 @@ Open [the local preview](http://127.0.0.1:4176/). For live editing, run `npm run
 
 ## Updating the collection
 
-- Edit `src/gallery.js` to set the index order, image descriptions, project groupings and featured sequence. Keep IDs stable to preserve shared links.
+- Edit `src/gallery.js` to set the index order, image descriptions, and project groupings. Keep IDs stable to preserve shared links.
 - Use one entry per project with its stills and clips in viewing order. The motion filter automatically includes entries with video and opens their clips directly.
-- Files in `public/gallery/` use WebP for stills and thumbnails and MP4 for films. Each loop has a matching WebP poster. The two original Androgyne views are paired for landscape and portrait. Update the landscape preload link in `index.html` if changing the opening project.
+- Files in `public/gallery/` use WebP for stills and thumbnails and MP4 for films. Each loop has a matching WebP poster.
 - The medical film, stills, captions, and credits are defined in `src/medical/projects.js`. The medical index cover uses the film poster.
 - Header, artist statement, email and social links are in `src/layout.jsx`. DM Sans and Instrument Serif are self-hosted with their licenses in `public/fonts/`.
 
