@@ -13,6 +13,8 @@ export const MEDICAL_PROJECTS = [
       poster: '/projects/bacteriophage-lysis/poster.webp',
       label: 'A bacterial cell ruptures and releases bacteriophages',
     },
+    description: 'A bacteriophage, or phage, is a virus that infects bacteria. In the cycle shown here, the phage uses a bacterial cell to make copies of itself, then causes the cell to burst and release the new phages.',
+    legend: [],
     stills: [],
   },
   {
