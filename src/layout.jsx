@@ -33,7 +33,6 @@ export function Header({ home = false }) {
 export function About() {
   return (
     <section id="about" className="about">
-      <img src="/gallery/cam01-set02-124f.webp" alt="Two pendant lights above a black dining table" width="1500" height="1500" loading="lazy" />
       <div>
         <h2 className="eyebrow">About Lightvity</h2>
         <p>I’m Marko Bokan, a 3D artist based in Novi Sad, Serbia.</p>

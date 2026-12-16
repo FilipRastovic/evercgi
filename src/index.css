@@ -218,14 +218,9 @@ section, footer, article { scroll-margin-top: var(--header); }
 
 /* Artist and contact */
 .about {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  align-items: center;
-  gap: 8.5vw;
   padding-block: 7vw;
   background: #ebe8e2;
 }
-.about img { width: 100%; height: auto; }
 .about p:first-of-type {
   font: 400 clamp(2.4rem, 4.35vw, 6rem)/1.04 var(--serif);
   letter-spacing: -.01em;
@@ -329,8 +324,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .cover:only-child .art { aspect-ratio: 16/9; }
   .caption { margin-top: 13px; }
   .caption span { margin-top: 5px; }
-  .about { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 32px; padding-block: 60px; }
-  .about img { max-height: 64vw; object-fit: cover; }
+  .about { padding-block: 60px; }
   .about p:first-of-type { font-size: clamp(2.25rem, 8.5vw, 3rem); }
   .email { font-size: 8.15vw; margin: .75em 0 1.3em; }
   .details { font-size: .85rem; column-gap: 14px; }
