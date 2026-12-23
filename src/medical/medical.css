@@ -1,8 +1,18 @@
 .medical {
   padding: calc(var(--header) + clamp(2.5rem, 6vw, 7rem)) var(--edge) 0;
 }
+.medical-index { padding-bottom: clamp(60px, 8vw, 140px); }
+.medical-index h1 { margin: 0 0 .5em; }
+.films {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 42px var(--gap);
+}
+.films .cover .art { height: auto; aspect-ratio: 16 / 9; }
+.films .caption h2 { font-family: inherit; font-weight: 500; word-spacing: normal; }
 .medical article { max-width: 1700px; margin: auto; }
-.medical h1 { margin: .2em 0; font-size: clamp(3.7rem, 8.2vw, 10rem); }
+.medical article h1 { margin: .2em 0; }
+.medical h1 { font-size: clamp(3.7rem, 8.2vw, 10rem); }
 .film-meta { font-size: clamp(.875rem, 1.2vw, 1.15rem); color: var(--muted); }
 .film { position: relative; margin-top: clamp(1.8rem, 4vw, 5rem); background: #102531; }
 .film video { width: 100%; height: auto; }

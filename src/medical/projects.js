@@ -19,7 +19,7 @@ export const MEDICAL_PROJECTS = [
   },
   {
     id: 'antibody-neutralization',
-    href: '/medical/',
+    href: '/medical/?film=antibody-neutralization',
     title: 'Antibody Neutralization',
     meta: 'Influenza A and IgG · 10-second animation · 1920 × 1080, 24 fps',
     software: ['3ds Max', 'FStormRender', 'tyFlow', 'DaVinci Resolve / Fusion'], // optional; omit to hide the section

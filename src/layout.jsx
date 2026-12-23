@@ -9,9 +9,6 @@ export function Arrow({ direction = 'right' }) {
 export function Brand({ home = false }) {
   return (
     <a className="brand" href={home ? '#top' : '/'} aria-label="Lightvity home">
-      <svg viewBox="0 0 38 36" fill="currentColor" aria-hidden="true">
-        <path d="M0 9 7 5v26L0 35zm11-6 6-3v21l-6 3zm0 25L34 15v7L11 35zm11 4 12-7v7l-6 3z" />
-      </svg>
       Lightvity
     </a>
   )
@@ -23,6 +20,7 @@ export function Header({ home = false }) {
       <Brand home={home} />
       <nav aria-label="Main navigation">
         <a href={home ? '#work' : '/#work'}>Work</a>
+        <a href="/medical/" aria-current={home ? undefined : 'location'}>Medical CGI</a>
         <a href={home ? '#about' : '/#about'}>About</a>
         <a href="#contact">Contact <Arrow direction="diagonal" /></a>
       </nav>

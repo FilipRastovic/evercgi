@@ -64,15 +64,11 @@ section, footer, article { scroll-margin-top: var(--header); }
   transition: color .25s, background-color .25s;
 }
 .brand {
-  display: inline-flex;
-  align-items: center;
   font-size: clamp(1.75rem, 2.2vw, 2.65rem);
   line-height: 1;
   letter-spacing: -.062em;
   font-weight: 600;
-  gap: .28em;
 }
-.brand svg { width: 1.08em; }
 .header nav, .header nav a, .socials a, .colophon a, .return {
   display: flex;
   align-items: center;
@@ -93,7 +89,7 @@ section, footer, article { scroll-margin-top: var(--header); }
   transform-origin: right;
   transition: transform .35s;
 }
-.header nav a:hover::after { transform-origin: left; transform: scaleX(1); }
+.header nav a:hover::after, .header nav a[aria-current]::after { transform-origin: left; transform: scaleX(1); }
 .header .arrow, footer .arrow { width: 1.2em; height: 1.2em; }
 
 .art img, .art video, .frames img {
@@ -170,9 +166,9 @@ section, footer, article { scroll-margin-top: var(--header); }
   gap: clamp(50px, 6.25vw, 120px) var(--gap);
   animation: reveal .5s ease-out;
 }
-.cover { grid-column: span 5; }
-.cover:nth-child(4n + 2), .cover:nth-child(4n + 3) { grid-column: span 7; }
-.cover:only-child { grid-column: span 12; }
+.collection .cover { grid-column: span 5; }
+.collection .cover:nth-child(4n + 2), .collection .cover:nth-child(4n + 3) { grid-column: span 7; }
+.collection .cover:only-child { grid-column: span 12; }
 .art {
   position: relative;
   overflow: hidden;
@@ -209,7 +205,7 @@ section, footer, article { scroll-margin-top: var(--header); }
   gap: 1rem;
   margin-top: clamp(15px, 1.4vw, 26px);
 }
-.caption h3 { font-size: clamp(1.38rem, 1.85vw, 2.6rem); letter-spacing: -.045em; line-height: 1.2; }
+.caption h3, .caption h2 { font-size: clamp(1.38rem, 1.85vw, 2.6rem); letter-spacing: -.045em; line-height: 1.2; }
 .caption span { display: block; margin-top: .42em; color: var(--muted); font-size: clamp(.87rem, 1vw, 1.1rem); }
 .caption .arrow { width: 2vw; min-width: 24px; height: auto; transition: translate .3s; }
 .cover:hover .caption .arrow { translate: 3px -3px; }
@@ -310,8 +306,8 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 @media (max-width: 700px) {
   :root { --edge: 5.5vw; --header: 72px; }
-  .brand { font-size: clamp(1.3rem, 5.8vw, 1.75rem); gap: .22em; }
-  .header nav { gap: 4.6vw; }
+  .brand { font-size: clamp(1.3rem, 5.8vw, 1.75rem); }
+  .header nav { gap: 2.8vw; white-space: nowrap; }
   .header nav a { font-size: clamp(.8125rem, 3.45vw, .95rem); gap: .1em; }
   .eyebrow { font-size: .625rem; gap: 12px; }
   .eyebrow::before { width: 27px; }
@@ -337,10 +333,15 @@ html:has(.viewer[open]) { overflow: hidden; }
   .pagination { margin: 0; }
 }
 @media (max-width: 370px) {
-  .header nav { gap: 3.6vw; }
+  .header nav { gap: 2.2vw; }
   .header .arrow { display: none; }
   .filters { column-gap: 6px; }
   .details p { width: 100%; }
+}
+@media (max-width: 350px) {
+  :root { --header: 92px; }
+  .header { flex-direction: column; justify-content: flex-end; }
+  .header nav { width: 100%; justify-content: space-between; }
 }
 @media (max-height: 560px) and (orientation: landscape) {
   :root { --header: 58px; }

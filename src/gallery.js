@@ -1,9 +1,6 @@
-import { MEDICAL_PROJECTS } from './medical/projects.js'
-
 export const categories = {
   architecture: 'Architectural Visualization',
   interior: 'Interior & Furniture CGI',
-  medical: 'Medical & Scientific CGI',
   product: 'Product Visualization',
   motion: 'Animation & Motion',
 }
@@ -55,10 +52,6 @@ export const projects = [
       loop('a3-androgyn-bird-v01', 'An overhead view of the round tabletop and chairs'),
     ],
   },
-  ...MEDICAL_PROJECTS.map(medical => ({
-    id: medical.id, title: medical.title, category: 'medical', href: medical.href,
-    media: [{ video: medical.video.src, thumb: medical.video.poster, alt: medical.video.label }],
-  })),
   {
     id: 't1', title: 'T1', category: 'motion',
     media: [

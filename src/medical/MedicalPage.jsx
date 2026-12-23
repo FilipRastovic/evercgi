@@ -3,6 +3,28 @@ import { Header, Contact, Arrow } from '../layout.jsx'
 import Viewer, { number } from '../Viewer.jsx'
 import { MEDICAL_PROJECTS } from './projects.js'
 
+function MedicalIndex() {
+  return (
+    <section className="medical-index" aria-labelledby="medical-title">
+      <h1 id="medical-title">Medical CGI</h1>
+      <div className="films">
+        {MEDICAL_PROJECTS.map(project => (
+          <a className="cover" key={project.id} href={project.href}>
+            <div className="art">
+              <img src={project.video.poster} alt={project.video.label} width="1920" height="1080" />
+              <span className="play" />
+            </div>
+            <div className="caption">
+              <h2>{project.title}</h2>
+              <Arrow direction="diagonal" />
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function Project({ project }) {
   const video = useRef(null)
   const [started, setStarted] = useState(false)
@@ -62,7 +84,7 @@ function Project({ project }) {
           </figure>
         ))}
       </div>}
-      <a className="return" href="/#work"><Arrow direction="left" /> All work</a>
+      <a className="return" href="/medical/"><Arrow direction="left" /> All medical films</a>
       {open !== null &&
         <Viewer title={project.title} media={media} initial={open} close={() => setOpen(null)} />}
     </article>
@@ -70,13 +92,13 @@ function Project({ project }) {
 }
 
 export default function MedicalPage() {
-  const film = new URLSearchParams(window.location.search).get('film') || 'antibody-neutralization'
-  const project = MEDICAL_PROJECTS.find(item => item.id === film) || MEDICAL_PROJECTS[0]
+  const film = new URLSearchParams(window.location.search).get('film')
+  const project = MEDICAL_PROJECTS.find(item => item.id === film)
   return (
     <div id="top">
       <Header />
       <main className="medical">
-        <Project project={project} />
+        {project ? <Project project={project} /> : <MedicalIndex />}
       </main>
       <Contact />
     </div>

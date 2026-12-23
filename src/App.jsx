@@ -4,7 +4,6 @@ import { Header, Arrow, About, Contact } from './layout.jsx'
 import Viewer from './Viewer.jsx'
 
 function ProjectLink({ project, open, children, motion = false, ...props }) {
-  if (project.href) return <a href={project.href} {...props}>{children}</a>
   return (
     <a href={'#project/' + project.id + (motion ? '/motion' : '')} {...props} onClick={event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
@@ -26,7 +25,7 @@ function Artwork({ item, priority, position }) {
 
 function Cover({ project, open, filter, priority }) {
   const item = project.media[0]
-  const canPreview = item.video && !project.href
+  const canPreview = item.video
   const video = useRef(null)
 
   function preview() {
@@ -78,7 +77,7 @@ function Work({ filter, setFilter, open }) {
 function currentProject() {
   const [, id, mode] = location.hash.match(/^#project\/([\w-]+)(\/motion)?$/) || []
   const entries = mode ? workFor('motion') : projects
-  return entries.find(project => project.id === id && !project.href)
+  return entries.find(project => project.id === id)
 }
 
 export default function App() {
